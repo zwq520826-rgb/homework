@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录成功</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page">
+    <section class="card success-card">
+      <h1>登录成功</h1>
+      <p>欢迎你，<strong>{{ user }}</strong></p>
+      <p class="subtitle">Session 已建立，你现在处于已登录状态。</p>
+      <a class="primary-btn" href="{{ url_for('logout') }}">退出登录</a>
+    </section>
+  </main>
+</body>
+</html>

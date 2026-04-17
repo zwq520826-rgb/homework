@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>双层验证码登录系统</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <h1>本地登录系统</h1>
+      <p class="subtitle">用户名密码 + 双层验证码</p>
+
+      <form id="login-form" novalidate>
+        <label for="username">用户名</label>
+        <input id="username" name="username" type="text" placeholder="请输入用户名" autocomplete="username" required>
+
+        <label for="password">密码</label>
+        <input id="password" name="password" type="password" placeholder="请输入密码" autocomplete="current-password" required>
+
+        <div class="recaptcha-box">
+          <p class="recaptcha-alert">Verification expired. Check the checkbox again.</p>
+          <label class="recaptcha-main" for="human-checkbox">
+            <span class="recaptcha-check-wrap">
+              <input id="human-checkbox" type="checkbox">
+              <span class="recaptcha-checkmark" aria-hidden="true"></span>
+            </span>
+            <span class="recaptcha-text">I'm not a robot</span>
+            <span class="recaptcha-brand" aria-hidden="true">
+              <span class="recaptcha-icon"></span>
+              <span class="recaptcha-name">reCAPTCHA</span>
+            </span>
+          </label>
+        </div>
+
+        <div id="slider-area" class="slider-area hidden" aria-live="polite">
+          <div class="slider-top">
+            <span>第二层验证：滑块验证码</span>
+            <button id="refresh-slider" type="button" class="link-btn">刷新</button>
+          </div>
+
+          <div id="captcha-bg" class="captcha-bg">
+            <div id="captcha-piece" class="captcha-piece"></div>
+            <div id="captcha-gap" class="captcha-gap"></div>
+          </div>
+
+          <div id="slider-track" class="slider-track">
+            <div id="slider-progress" class="slider-progress"></div>
+            <button id="slider-handle" class="slider-handle" type="button" aria-label="拖动滑块"></button>
+            <span class="slider-tip">拖动到缺口位置</span>
+          </div>
+        </div>
+
+        <button class="primary-btn" type="submit">登录</button>
+      </form>
+
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+
+      <p class="hint">测试账号：admin / 123456</p>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
